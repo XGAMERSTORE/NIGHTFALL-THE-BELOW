@@ -1,0 +1,12 @@
+DEAD ZONE D13 — oprava C4458, DZSabrinaCompanion.cpp (řádek 105)
+
+Lambda IsPairValid() měla argument Mesh, který stínil člen ACharacter::Mesh.
+Parametr byl přejmenován na CandidateMesh, logika kontroly kostry zůstala stejná.
+
+INSTALACE
+1. Zavři Unreal Engine.
+2. ZIP rozbal do složky NAD HorrorGame, aby se přepsal
+   HorrorGame/Source/HorrorGame/DZSabrinaCompanion.cpp
+3. Spusť SESTAVIT_A_ZJISTIT_CHYBU.bat.
+
+Oprava je staticky ověřena v posledním D13 projektu; Unreal kompilace neproběhla.

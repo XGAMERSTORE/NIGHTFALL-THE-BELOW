@@ -1,0 +1,18 @@
+The source code newly written for this prototype and the procedural image/audio assets under SourceArt were generated for this user request. No copyrighted models or other third-party game assets are bundled. The Unreal Engine and its default shapes/materials are supplied by Epic Games under the applicable Unreal Engine license and are not included in the ZIP.
+
+Character Edition additions (2026-11):
+- SourceArt/CharacterModels/*.glb: original, project-generated procedural geometry
+  (user may edit, redistribute and use in their game; no third-party character meshes used).
+- CHARACTER_MODELS_PREVIEW, if included: original project preview artwork.
+- Tools/GenerateCharacterModels.py and Tools/ImportCharactersInUnreal.py: original code.
+Original assets in this ZIP are separate from Unreal Engine, which is not distributed.
+
+Vozidla a obrana v SourceArt/VehicleModels/*.glb:
+Původní generované modely pro DEAD ZONE: ORIGIN; nebyly převzaty z cizích her.
+Náhled VEHICLE_DEFENSE_PREVIEW.png byl vykreslen z těchto dat offline, není screenshotem UE.
+Samotný Unreal Engine a assety enginu se v ZIPu nedistribuují.
+
+Open World & Loot edition:
+- New SourceArt/CharacterModels/SM_Weapon_Pistol.glb is an original procedural 3D game prop.
+- New code for enterable buildings, loot economy, armor, garages and the world map is original to this project.
+- All visual meshes remain prototype-quality unless replaced inside Unreal Editor.

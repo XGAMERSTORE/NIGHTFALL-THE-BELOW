@@ -1,0 +1,16 @@
+DEAD ZONE ORIGIN — OPRAVA KOMPILACE UE 5.8 / HorrorSpawner.cpp
+
+Podle fotky byly detekovany problemy v HorrorSpawner.cpp na radcich 49 a 52:
+- FMath::FRandRange(0,360) -> FMath::FRandRange(0.f,360.f)
+- Nejednoznacny ternarni operator mezi UClass* a TSubclassOf<AHorrorEnemy>
+
+POSTUP PRO RYCHLOU ZAPLATU:
+1. Zavri Unreal Editor.
+2. Otevri slozku HorrorGame, ktera obsahuje HorrorGame.uproject.
+3. Rozbal tento ZIP do teto slozky (nikoliv do Source/HorrorGame samotne).
+4. Potvrd prepsani Source/HorrorGame/HorrorSpawner.cpp.
+5. Spust SESTAVIT_A_ZJISTIT_CHYBU.bat, pokud jej projekt obsahuje.
+
+Zachovano: hory, more, reky, zombie, budovy a dalsi herni systemy.
+Provedena kontrola: souborova a staticka. NEPROVEDENA: kompilace v Unreal Engine 5.8.
+Pri dalsi chybe posli BUILD_ERRORS.txt, idealne poslednich 40-80 radku.

@@ -1,0 +1,23 @@
+DEAD ZONE: ORIGIN — OPRAVA C4458 (Unreal Engine 5.8)
+
+Hlášky z fotografie: "error C4458: declaration hides class member".
+Opraveno:
+  - HorrorPlayer.cpp: lokální proměnné Mesh u zbraní a postavy.
+  - HorrorWorldDirector.cpp: parametr Role -> BuildingKind.
+  - DZSabrinaCompanion.cpp: lokální Mesh -> SabrinaPartMesh.
+  - Všechny deklarace a definice TakeDamage: parametr Instigator -> EventInstigator.
+  - DZAdultCompanion.cpp: sjednocené názvy lokálních proměnných pro modely.
+
+JAK POUŽÍT MALOU ZÁPLATU
+1. Zavři Unreal Editor, Visual Studio a herní proces.
+2. Zálohuj svou složku HorrorGame (pro jistotu).
+3. Rozbal TENTO ZIP přímo do složky HorrorGame, tedy do složky obsahující HorrorGame.uproject.
+4. Potvrď přepsání souborů pod Source/HorrorGame/.
+5. Spusť SESTAVIT_A_ZJISTIT_CHYBU.bat z adresáře HorrorGame.
+6. Pokud kompilace skončí úspěšně, otevři HorrorGame.uproject.
+7. Při další chybě pošli BUILD_ERRORS.txt a ideálně BUILD_FULL_LOG.txt.
+
+Neodstraňuj Content, SourceArt, Config ani Tools; tato oprava mění pouze kód.
+Doporučujeme používat projekt mimo OneDrive, např. C:\UnrealProjects\DeadZone\HorrorGame.
+
+OMEZENÍ: Zde nebylo možné sestavit Unreal Engine 5.8 C++ projekt; oprava je založená na konkrétních chybách z kompilace na fotce a prošla statickou kontrolou.

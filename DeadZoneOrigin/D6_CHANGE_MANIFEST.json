@@ -1,0 +1,47 @@
+{
+  "base": "D5 Living Cities",
+  "target": "D6 Rigged Locomotion",
+  "changed_files": [
+    {
+      "path": "README_D6_CZ.md",
+      "sha256": "345c5770494571d8a1b11d743a7e4f7e27fe2c2079e0665902878155a7d7e9a2",
+      "size_bytes": 4062
+    },
+    {
+      "path": "D6_DALSÍ_KROKY_CZ.md",
+      "sha256": "6003e23bfeae5403f66c5f9dfe3a6dfc0c5e5c601f91e52ead8d16043d11b631",
+      "size_bytes": 1983
+    },
+    {
+      "path": "Source/HorrorGame/DZStoryNPC.cpp",
+      "sha256": "bcc79fb5d8d43e7d459ce6e4281517951e7ab6479b0ea8c819c0f18ed0c3f0ec",
+      "size_bytes": 27615
+    },
+    {
+      "path": "Source/HorrorGame/DZStoryNPC.h",
+      "sha256": "172fb5a3f8338c0546f59d6d43989554ec5ba85add6cc8b5de9f0393d8018dbe",
+      "size_bytes": 6221
+    },
+    {
+      "path": "Tools/D6InstallResidentLocomotionInUnreal.py",
+      "sha256": "45ef20b7ddb6f2f2eb30fa1af84b210fcb82471c218dbbbb9ded51f50fa27647",
+      "size_bytes": 7750
+    },
+    {
+      "path": "Tools/D6CheckResidentAssetsInUnreal.py",
+      "sha256": "1461ac04ee9155f8bdd1b7e5423e14a0cfe1a086c807a4c373e29b9a37dc2fd7",
+      "size_bytes": 1843
+    },
+    {
+      "path": "Tools/D6ResidentLocomotionAudit.py",
+      "sha256": "937eb0076d3b0d9e496ce652434c3d2fd20fa5a2788ddab635efc10af8f3df01",
+      "size_bytes": 2345
+    },
+    {
+      "path": "SourceArt/RiggedTownResidents/VLOZ_FBX_SEM.txt",
+      "sha256": "496cd9d2e1d5195b1e1b2215365bfe140dc6bf926ef5c14b04884b0642ebe275",
+      "size_bytes": 225
+    }
+  ],
+  "unreal_build_tested": false
+}

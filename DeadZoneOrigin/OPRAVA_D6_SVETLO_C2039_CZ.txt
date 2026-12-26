@@ -1,0 +1,22 @@
+DEAD ZONE: ORIGIN — D6 oprava C2039 (SetAttenuationRadius)
+==========================================================
+Ve zdrojovem souboru Source/HorrorGame/HorrorWorldDirector.cpp
+se GetLightComponent() u APointLight vraci jako ULightComponent*.
+Metoda SetAttenuationRadius() patri do ULocalLightComponent
+a lze ji volat napr. na UPointLightComponent.
+
+OPRAVA
+- Doplnen #include "Components/PointLightComponent.h"
+- Pridana typova kontrola Cast<UPointLightComponent>
+- Radius 1400 cm zustava zachovany
+- Ostatni funkce mesta/obecni NPC se nemeni
+
+INSTALACE
+1. Zavri Unreal Editor.
+2. Rozbal rychlou zaplatu primo do slozky, kde je HorrorGame.uproject.
+3. Potvrd prepsani souboru Source/HorrorGame/HorrorWorldDirector.cpp.
+4. Spust SESTAVIT_A_ZJISTIT_CHYBU.bat.
+5. Pokud se objevi dalsi kompilacni chyba, posli soubor BUILD_ERRORS.txt.
+
+Tato oprava byla zkontrolovana staticky, nebyla kompilovana
+v Unreal Engine 5.8.

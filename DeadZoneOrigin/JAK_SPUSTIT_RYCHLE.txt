@@ -1,0 +1,60 @@
+DEAD ZONE: ORIGIN v0.5 - SVET 10 x 10 km + BUDOVY + LOOT + GARAZE
+Novy podrobny navod: README_WORLD_LOOT_CZ.md
+Z prohledat skrine/truhly/garaz | M inventar | TAB mapa | U equip | Y plat
+1 pistole | 2 puska | R prebijeni | garage: 180 Kc nebo 3 dily
+DULEZITE: Unreal compile/runtime neovereno; v ZIPu jsou C++ zdroje, ne .exe.
+
+DEAD ZONE: ORIGIN v0.3 — VOZIDLA, LETANI A OBRANA
+
+1. Rozbal ZIP, otevri HorrorGame.uproject v Unreal Engine 5.8 s Windows C++ toolchainem.
+2. Po uspesnem buildu v Unreal Editoru spust Tools/ImportArtInUnreal.py
+   (textury prostredi + 39 modelu postav + 7 GLB modelu dopravy a obrany).
+3. Zavri/restartuj Editor, otevri herni mapu a klikni Play.
+4. Nedaleko startu najdes WRAITH buggy, TITAN obrneny vuz a RAVEN vrtulnik.
+5. X nastoupit/vystoupit | Q kluzak ve vzduchu | T obranna vez | B barikada.
+   Vozidlo: WASD + Shift | LMB kulomet | Vrtulnik Space nahoru, Ctrl dolu.
+
+POZOR: Zdrojovy projekt, ne .exe. UE build a spusteni nebyly testovany.
+Po chybe GLB importu spust Tools/ImportVehiclesInUnreal.py samostatne.
+Detailnejsi popis v README_CZ.md.
+
+NOVINKA SABRINA SPELLMAN - 15 KOUZEL A DOPROVOD:
+Po importu spust Tools/ImportSabrinaInUnreal.py jen pokud se nenacetl z ImportArtInUnreal.py.
+K = privolat Sabrinu, I = nasledovat/hlidat, L = prepnout kouzlo, J = seslat kouzlo.
+Sabrina je pouze magicka spojenkyně, neni soucasti dospele romance s Marou.
+Vzhled je detailnejsi proceduralni 3D model, NE fotorealni 3D clovek.
+Viz README_SABRINA_CZ.md.
+
+
+PROSTREDI: Pokud chceš více trávy, kamenů a kytek, spusť také Tools/ImportEnvironmentInUnreal.py.
+
+
+NOVINKA ŘEKY A BUDOVY:
+- C = otevřít nebo zavřít dveře / okna, když na ně míříš zblízka.
+- Z = prohledávání vnitřních skříní a truhel.
+- V mapě na TAB jsou obě nové řeky zakreslené podle C++ souřadnic.
+- Pro modrozelenou průsvitnou hladinu spusť Tools/ImportArtInUnreal.py; samotná voda funguje i s náhradním materiálem.
+- Podrobnosti v README_REKY_BUDOVY_CZ.md.
+
+
+NOVINKA OCEAN: 3D more okolo ostrova, plaze, skaly, estuary rek.
+Viz README_MORE_A_POBREZI_CZ.md. Spust Tools/ImportArtInUnreal.py pro ocean material.
+
+
+REALISTIC WEB ASSETS (stromy, skaly, PBR):
+V Unreal Editoru otevri Tools -> Execute Python Script -> Tools/InstallRealisticWebAssetsInUnreal.py.
+Spusti to, az bude Unreal projekt zkompilovany. Skript s internetem na tvem PC
+stahne oficialni Poly Haven CC0 1K FBX/PBR do SourceArt/PolyHavenDownloads
+a importuje je do Content Browseru /Game/Production. Pote restartuj Play.
+Podrobnosti README_REALISTICKY_IMPORT_CC0_CZ.md.
+
+
+MEGA HNIZDA V2 (23.11.2026):
+1) Nejdřív musí projít sestavení `SESTAVIT_A_ZJISTIT_CHYBU.bat`.
+2) V Editoru Tools -> Execute Python Script -> `Tools/InstallMegaNestArtInUnreal.py`.
+3) Zastav a znovu spusť Play.
+4) Fialová značka na mapě = mega hnízdo. Vejdi do zóny, znič 4 vnější růsty,
+   otevři západní bránu, znič 3 vnitřní uzly a nakonec samotné jádro.
+5) Pokud se zobrazí chyba, pošli `BUILD_ERRORS.txt` z aktuálního projektu.
+
+Upozornění: AAA grafiku samotná záplata nezaručuje. Detailní seznam v ROADMAP_AAA_CZ.md.

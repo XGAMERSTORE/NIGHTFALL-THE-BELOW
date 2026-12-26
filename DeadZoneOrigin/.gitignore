@@ -1,6 +1,11 @@
 Binaries/
+DerivedDataCache/
 Intermediate/
 Saved/
-DerivedDataCache/
 .vs/
+.vscode/
+*.sln
+# Third-party licensed Fab/Mixamo/MetaHuman files go only to authorized private workflows
 Content/ExternalLicensed/
+# Downloaded official Poly Haven assets, not required in public source repository
+SourceArt/PolyHavenDownloads/

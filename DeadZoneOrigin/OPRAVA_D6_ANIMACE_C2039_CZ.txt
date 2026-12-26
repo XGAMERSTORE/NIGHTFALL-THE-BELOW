@@ -1,0 +1,17 @@
+DEAD ZONE: ORIGIN - D6 / oprava kompilace UE 5.8
+
+Na fotce: DZStoryNPC.cpp(147,25) a (468,25), error C2039.
+UAnimSingleNodeInstance v UE5.8 ma verejnou metodu SetBlendSpacePosition(FVector),
+ne SetBlendSpaceInput(FVector). Opraveny jsou obe volani.
+
+Instalace male zaplaty:
+1. Zavri Unreal Editor.
+2. Rozbal ZIP do NADRAZENE slozky slozky HorrorGame.
+   Tj. na miste, kde vidis adresar HorrorGame.
+3. Potvrd nahrazeni souboru HorrorGame/Source/HorrorGame/DZStoryNPC.cpp.
+4. Spust HorrorGame/SESTAVIT_A_ZJISTIT_CHYBU.bat.
+5. Jestli kompilace znovu selze, zasli BUILD_ERRORS.txt.
+
+Soubor je zakladem predchozi kompletni verze D6 po oprave osvetleni
+C2039 SetAttenuationRadius; dosavadni data hry zachovana.
+Oprava je staticky overena, Unreal kompilace zde nebyla spustena.

@@ -1,0 +1,11 @@
+Third-party credits for DEAD ZONE: ORIGIN, D8:
+
+"Zombie Walker", "Zombie Woman", "Zombie Runner", "Zombie Nurse", "Zombie Soldier", "Zombie Brute" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0.
+License: https://creativecommons.org/licenses/by/4.0/
+
+Imported game assets may be converted from GLB to FBX for Unreal Engine and textures/materials may be optimized. These conversions constitute format changes.
+
+"Hiker" by tevy.dev (https://tevy.dev/models/hiker), CC0 1.0.
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+The original external files are downloaded separately on the user's PC and are NOT included in the D8 ZIP.

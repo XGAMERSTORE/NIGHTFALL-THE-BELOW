@@ -1,0 +1,161 @@
+{
+  "title": "DEAD ZONE: ORIGIN Production Asset Integration",
+  "unreal_engine": "5.8",
+  "note": "Assets listed here are NOT included. Download through the owners with the appropriate license.",
+  "skeletal_mesh_slots": {
+    "player": "/Game/Production/Characters/Survivor/SK_Survivor",
+    "sabrina": "/Game/Production/Characters/Sabrina/SK_Sabrina",
+    "zombie_human": "/Game/Production/Characters/ZombieHuman/SK_ZombieHuman",
+    "zombie_dog": "/Game/Production/Characters/ZombieDog/SK_ZombieDog",
+    "zombie_crow": "/Game/Production/Characters/ZombieCrow/SK_ZombieCrow",
+    "zombie_deer": "/Game/Production/Characters/ZombieDeer/SK_ZombieDeer",
+    "mutant": "/Game/Production/Characters/Mutant/SK_Mutant"
+  },
+  "sources": [
+    {
+      "role": "human_survivor",
+      "name": "MetaHuman Creator in UE 5.6+",
+      "url": "https://dev.epicgames.com/documentation/en-us/metahuman/metahuman-creator",
+      "license": "Epic Unreal Engine/MetaHuman terms - acquire in editor"
+    },
+    {
+      "role": "human_zombie",
+      "name": "Zombie Female: Nurse - free sample (3 animations)",
+      "url": "https://www.fab.com/listings/35246f73-70ca-41ac-816b-55ead87dbcbc",
+      "license": "Fab license - check listing and obtain in your Fab account"
+    },
+    {
+      "role": "human_zombie_alternative",
+      "name": "Zombie Custom MetaHuman",
+      "url": "https://www.fab.com/listings/5c3db69f-b962-4d3b-9a62-0e939e9b25e8",
+      "license": "Fab license - price subject to listing"
+    },
+    {
+      "role": "human_zombie_alternative",
+      "name": "Male MetaHuman Zombie Mad Patient 0",
+      "url": "https://www.fab.com/listings/ccc3018c-3155-405d-857a-23252e811e2a",
+      "license": "Fab license - price subject to listing"
+    },
+    {
+      "role": "animation",
+      "name": "Adobe Mixamo",
+      "url": "https://www.mixamo.com/",
+      "license": "Adobe Mixamo terms - game use permitted; do not distribute raw assets publicly"
+    },
+    {
+      "role": "environment_PBR",
+      "name": "Poly Haven - cracked concrete",
+      "url": "https://polyhaven.com/a/cracked_concrete_wall",
+      "license": "CC0"
+    },
+    {
+      "role": "environment_PBR",
+      "name": "Poly Haven - damaged plaster",
+      "url": "https://polyhaven.com/a/damaged_plaster",
+      "license": "CC0"
+    },
+    {
+      "role": "environment_PBR",
+      "name": "Poly Haven - rusty metal",
+      "url": "https://polyhaven.com/a/rusty_metal",
+      "license": "CC0"
+    },
+    {
+      "role": "environment_PBR",
+      "name": "Poly Haven - rubble",
+      "url": "https://polyhaven.com/a/rubble",
+      "license": "CC0"
+    },
+    {
+      "role": "zombie_dog",
+      "name": "Dog Zombie rigged animated 59 actions",
+      "url": "https://www.fab.com/listings/da3dfd97-2466-4f9d-ba58-3d29c85df972",
+      "license": "Fab license, price varies"
+    },
+    {
+      "role": "zombie_deer",
+      "name": "Deer - Rigged, Animated and Textured 34 animations",
+      "url": "https://www.fab.com/listings/1e34db43-5c21-4dd2-b3cd-5c4a799b01f1",
+      "license": "Fab license, price varies"
+    },
+    {
+      "role": "zombie_crow",
+      "name": "Realistic Animated Carrion Crow",
+      "url": "https://www.fab.com/listings/2adf0937-5554-4dc4-993c-ef1b3a1f5525",
+      "license": "Fab license, price varies"
+    },
+    {
+      "role": "environment_ground_cover",
+      "name": "Internal generated grass/soil/flower source art",
+      "url": "local://SourceArt/T_Grass_A.png",
+      "license": "Created in-project for prototype use"
+    },
+    {
+      "role": "environment_reference",
+      "name": "Poly Haven foliage / terrain references",
+      "url": "https://polyhaven.com/",
+      "license": "Reference only; external assets not bundled here"
+    }
+  ],
+  "environment_slots": {
+    "ground_soil_material": "/Game/Generated/Materials/M_Soil",
+    "ground_grass_material": "/Game/Generated/Materials/M_Grass",
+    "ground_flower_material": "/Game/Generated/Materials/M_Flower"
+  },
+  "ocean_environment": {
+    "water_mesh": "runtime procedurally generated OceanSurface",
+    "sea_level_cm": -500,
+    "ocean_beyond_playable_map_cm": 1500000,
+    "sea_material": "/Game/Generated/Materials/M_OceanWater",
+    "shore_material": "/Game/Generated/Materials/M_CoastalSand",
+    "bundled_textures": [
+      "T_CoastalSand_A.png",
+      "T_CoastalSand_N.png",
+      "T_CoastalSand_R.png",
+      "T_OceanWater_N.png"
+    ]
+  },
+  "auto_import_poly_haven": {
+    "license": "CC0",
+    "source": "https://polyhaven.com/",
+    "requires_user_pc_internet": true,
+    "downloaded_in_archive": false,
+    "installer": "Tools/InstallRealisticWebAssetsInUnreal.py",
+    "model_slots": {
+      "tree": "/Game/Production/Environment/SM_IslandTree01",
+      "rocks": "/Game/Production/Environment/SM_RockMossSet01",
+      "static_car": "/Game/Production/Environment/SM_CoveredCar",
+      "barrel": "/Game/Production/Environment/SM_Barrel01",
+      "trunk": "/Game/Production/Environment/SM_DeadTrunk02"
+    },
+    "material_slots": [
+      "Ground",
+      "Rock",
+      "Road",
+      "Concrete",
+      "CoastalSand",
+      "Soil"
+    ]
+  },
+  "mega_nest_v2": {
+    "dome_radius_cm": 17000,
+    "mega_nest_count": 5,
+    "outer_growths": 4,
+    "inner_growths": 3,
+    "phase_sequence": [
+      "outer",
+      "inner",
+      "core",
+      "liberated"
+    ],
+    "art_installer": "Tools/InstallMegaNestArtInUnreal.py",
+    "dome_material": "/Game/Production/MegaNest/M_AlmostInvisibleMembrane",
+    "meshes": [
+      "/Game/Production/MegaNest/SM_OrganicTendril",
+      "/Game/Production/MegaNest/SM_CavernColumn",
+      "/Game/Production/MegaNest/SM_CavernWall",
+      "/Game/Production/MegaNest/SM_CavernCeiling",
+      "/Game/Production/MegaNest/SM_CavernFloor"
+    ]
+  }
+}
