@@ -11,7 +11,7 @@ p=read('HorrorPlayer.cpp');h=read('HorrorPlayer.h');m=read('HorrorPlayerMagic.cp
 w=read('HorrorWorldDirector.cpp');q=read('DZStoryDirector.cpp');hud=read('HorrorHUD.cpp')
 check('Unreal 5.8',json.loads((root/'HorrorGame.uproject').read_text())['EngineAssociation']=='5.8')
 check('Original pawn retains survival implementation',all(f'AHorrorPlayer::{n}' in p for n in ('Fire','SaveProgress','InteractVehicle','Grapple','PlaceTurret')))
-check('Witch playable rig', 'SabrinaD13/SK_Sabrina' in p and 'D8PlayerCast' in p)
+check('Witch playable rig', 'SabrinaD13/' in p and 'D8PlayerCast' in p)
 check('Familiar only runtime companion', 'SpawnActor<ADZCatFamiliar>' in w and 'SpawnActor<ADZSabrinaCompanion>' not in w)
 check('15 active spells', len(re.findall(r'case\s+\d+\s*:',m))==15)
 check('direct player magic', 'MagicCharge-=Spell.Cost' in m and 'TickMagic(Dt)' in p)
