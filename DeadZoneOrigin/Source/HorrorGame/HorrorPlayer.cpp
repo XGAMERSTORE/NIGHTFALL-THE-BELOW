@@ -602,7 +602,7 @@ void AHorrorPlayer::ApplyAvatarAppearance()
     if (!WeaponMesh) Rifle->SetMaterial(0,DeadZoneVisuals::ColorMaterial(this,FLinearColor(.06f,.07f,.065f)));
     // D8: show a real rig only when it has animation; never silently show a T-pose.
     bD8RiggedPlayer=false;
-    D8PlayerIdle=nullptr; D8PlayerWalk=nullptr; D8PlayerCurrent=nullptr; D8PlayerCast=nullptr;
+    D8PlayerIdle=nullptr; D8PlayerWalk=nullptr; D8PlayerCurrent=nullptr; D8PlayerCast=nullptr; D15PlayerRun=nullptr;
     USkeletalMesh* Rigged = CinematicSkeletalMesh.IsNull()
         ? LoadObject<USkeletalMesh>(nullptr, TEXT("/Game/Production/Characters/SabrinaD13/SK_Sabrina.SK_Sabrina"))
         : CinematicSkeletalMesh.LoadSynchronous();
@@ -617,38 +617,38 @@ void AHorrorPlayer::ApplyAvatarAppearance()
     }
     else
     {
-        // Reuse the existing original D13 rig and its compatible animations.
-        const FString Root=TEXT("/Game/Production/Characters/SabrinaD13/");
-        const FString MeshName=TEXT("SK_Sabrina");
-        USkeletalMesh* Hiker=Rigged;
-        const FString IdleName=TEXT("A_SabrinaIdle");
-        const FString WalkName=TEXT("A_SabrinaWalk");
-        UAnimSequence* Idle=LoadObject<UAnimSequence>(nullptr,*(Root+IdleName+TEXT(".")+IdleName));
-        UAnimSequence* Walk=LoadObject<UAnimSequence>(nullptr,*(Root+WalkName+TEXT(".")+WalkName));
-        if(!Hiker || !Idle || !Walk || Idle->GetSkeleton()!=Hiker->GetSkeleton() || Walk->GetSkeleton()!=Hiker->GetSkeleton())
+        // Try the licensed D15 rig first. Do not select incomplete imports or T-poses.
+        const auto TryVisual = [this](const FString& Root, const FString& Prefix, bool bD15)
         {
-            Hiker=LoadObject<USkeletalMesh>(nullptr,TEXT("/Game/Production/Characters/Sabrina/SK_Sabrina.SK_Sabrina"));
-            Idle=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Production/Characters/Sabrina/A_SabrinaIdle.A_SabrinaIdle"));
-            Walk=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Production/Characters/Sabrina/A_SabrinaWalk.A_SabrinaWalk"));
-        }
-        if (Hiker && Hiker->GetSkeleton() && Idle && Walk &&
-            Idle->GetSkeleton()==Hiker->GetSkeleton() && Walk->GetSkeleton()==Hiker->GetSkeleton())
-        {
-            GetMesh()->SetSkeletalMeshAsset(Hiker);
+            const auto AssetPath = [&Root](const FString& Name) { return Root+Name+TEXT(".")+Name; };
+            USkeletalMesh* Body=LoadObject<USkeletalMesh>(nullptr,*AssetPath(TEXT("SK_")+Prefix));
+            UAnimSequence* Idle=LoadObject<UAnimSequence>(nullptr,*AssetPath(TEXT("A_")+Prefix+TEXT("Idle")));
+            UAnimSequence* Walk=LoadObject<UAnimSequence>(nullptr,*AssetPath(TEXT("A_")+Prefix+TEXT("Walk")));
+            UAnimSequence* Cast=LoadObject<UAnimSequence>(nullptr,*AssetPath(TEXT("A_")+Prefix+TEXT("Cast")));
+            UAnimSequence* Run=bD15 ? LoadObject<UAnimSequence>(nullptr,*AssetPath(TEXT("A_")+Prefix+TEXT("Run"))) : nullptr;
+            if(!Body || !Body->GetSkeleton() || !Idle || !Walk ||
+                Idle->GetSkeleton()!=Body->GetSkeleton() || Walk->GetSkeleton()!=Body->GetSkeleton()) return false;
+            if(bD15 && (!Cast || !Run || Cast->GetSkeleton()!=Body->GetSkeleton() ||
+                Run->GetSkeleton()!=Body->GetSkeleton() || Body->GetMaterials().IsEmpty() ||
+                !Body->GetMaterials()[0].MaterialInterface ||
+                Body->GetMaterials()[0].MaterialInterface->GetName()!=TEXT("M_D15Witch"))) return false;
+            GetMesh()->SetSkeletalMeshAsset(Body);
             GetMesh()->SetRelativeLocation(FVector(0,0,-89));
             GetMesh()->SetRelativeRotation(FRotator(0,-90,0));
             GetMesh()->SetAnimationMode(EAnimationMode::AnimationSingleNode);
             GetMesh()->PlayAnimation(Idle,true);
             GetMesh()->SetVisibility(true);
             D8PlayerIdle=Idle; D8PlayerWalk=Walk; D8PlayerCurrent=Idle;
-            UAnimSequence* CastClip=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Production/Characters/SabrinaD13/A_SabrinaCast.A_SabrinaCast"));
-            if(!CastClip || CastClip->GetSkeleton()!=Hiker->GetSkeleton())
-                CastClip=LoadObject<UAnimSequence>(nullptr,TEXT("/Game/Production/Characters/Sabrina/A_SabrinaCast.A_SabrinaCast"));
-            if(CastClip && CastClip->GetSkeleton()==Hiker->GetSkeleton()) D8PlayerCast=CastClip;
+            if(Cast && Cast->GetSkeleton()==Body->GetSkeleton()) D8PlayerCast=Cast;
+            D15PlayerRun=Run;
             bD8RiggedPlayer=true;
-            UE_LOG(LogTemp,Display,TEXT("D14 PLAYER: witch rig with verified Idle/Walk clips"));
-        }
-        else GetMesh()->SetVisibility(false);
+            UE_LOG(LogTemp,Display,TEXT("PLAYER: %s rig with verified compatible clips"), *Root);
+            return true;
+        };
+        if(!TryVisual(TEXT("/Game/Production/Characters/WitchD15/"),TEXT("Witch"),true) &&
+           !TryVisual(TEXT("/Game/Production/Characters/SabrinaD13/"),TEXT("Sabrina"),false) &&
+           !TryVisual(TEXT("/Game/Production/Characters/Sabrina/"),TEXT("Sabrina"),false))
+            GetMesh()->SetVisibility(false);
     }
     UStaticMesh* WingMesh=DeadZoneVisuals::Shape(TEXT("Cube"));
     const auto WingMaterial=DeadZoneVisuals::ColorMaterial(this,FLinearColor(.035f,.085f,.10f));
@@ -697,13 +697,14 @@ void AHorrorPlayer::UpdateD8PlayerAnimation(float DeltaTime)
 {
     if (!bD8RiggedPlayer || bUnclothed || !D8PlayerIdle || !D8PlayerWalk || !GetMesh() || MagicCastTime>0.f) return;
     const float Speed=GetVelocity().Size2D();
-    UAnimSequence* Next=Speed>38.f ? D8PlayerWalk.Get() : D8PlayerIdle.Get();
+    const bool bRun=D15PlayerRun && Speed>380.f;
+    UAnimSequence* Next=bRun ? D15PlayerRun.Get() : (Speed>38.f ? D8PlayerWalk.Get() : D8PlayerIdle.Get());
     if (Next!=D8PlayerCurrent)
     {
         GetMesh()->PlayAnimation(Next,true);
         D8PlayerCurrent=Next;
     }
-    GetMesh()->SetPlayRate(Speed>38.f ? FMath::Clamp(Speed/220.f,.65f,2.f) : 1.f);
+    GetMesh()->SetPlayRate(Speed>38.f ? FMath::Clamp(Speed/(bRun?500.f:220.f),.65f,2.f) : 1.f);
 }
 
 void AHorrorPlayer::AnimateAvatar(float Dt)
