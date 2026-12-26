@@ -13,7 +13,7 @@ def mat(name,color,rough):
     m=bpy.data.materials.new(name);m.diffuse_color=(*color,1);m.use_nodes=True
     p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*color,1);p.inputs['Roughness'].default_value=rough
     return m
-fur=mat('Obsidian_Fur',(.026,.030,.041),.83)
+fur=mat('Obsidian_Fur',(.006,.008,.012),.82)
 eyes=mat('Amber_Iris',(.68,.35,.035),.25)
 pupil=mat('Black_Pupil',(.006,.007,.009),.31)
 nose=mat('Nose',(.046,.025,.031),.5)
@@ -31,16 +31,16 @@ def limb(name,a,b,width):
     a=Vector(a);b=Vector(b);d=b-a
     return ell(name,(a+b)*.5,(width,width,d.length*.64),rot=d.to_track_quat('Z','Y').to_euler())
 # Anatomical silhouette: muscular shoulders, torso, hips, cheeks, muzzle.
-ell('Torso',(0,.015,.25),(.115,.245,.125))
-ell('Shoulders',(0,-.17,.25),(.119,.135,.145))
-ell('Haunches',(0,.20,.24),(.125,.13,.14))
+ell('Torso',(0,.015,.25),(.098,.245,.108))
+ell('Shoulders',(0,-.17,.25),(.105,.134,.126))
+ell('Haunches',(0,.20,.24),(.104,.133,.125))
 ell('Neck',(0,-.235,.30),(.086,.105,.115))
-ell('Skull',(0,-.31,.355),(.101,.104,.099))
+ell('Skull',(0,-.31,.355),(.085,.096,.088))
 for side in [-1,1]:
-    ell('Cheek',(side*.055,-.36,.325),(.057,.066,.059))
-    ell('Muzzle',(side*.027,-.405,.322),(.040,.049,.036))
+    ell('Cheek',(side*.055,-.36,.325),(.047,.054,.047))
+    ell('Muzzle',(side*.027,-.405,.322),(.031,.039,.028))
 ell('Chin',(0,-.385,.295),(.055,.055,.03))
-ell('Nose',(0,-.448,.335),(.026,.016,.018),nose,group='head')
+ell('Nose',(0,-.448,.335),(.020,.012,.014),nose,group='head')
 bones=[('root',(0,0,0),(0,0,.12),None),('spine',(0,.19,.25),(0,-.17,.25),'root'),('neck',(0,-.17,.25),(0,-.29,.34),'spine'),('head',(0,-.29,.34),(0,-.42,.34),'neck')]
 for side,label in [(-1,'L'),(1,'R')]:
     x=side*.073
@@ -48,19 +48,29 @@ for side,label in [(-1,'L'),(1,'R')]:
         a=kind+'_'+label+'_upper';b=kind+'_'+label+'_lower'
         limb(a,hip,knee,.049 if kind=='hind' else .037)
         limb(b,knee,ankle,.029)
-        ell(kind+'Paw'+label,(x,ankle[1]-.017,.035),(.037,.053,.034))
+        ell(kind+'Paw'+label,(x,ankle[1]-.017,.035),(.030,.042,.024))
         bones.extend([(a,hip,knee,'spine'),(b,knee,ankle,a)])
     # pointed ears, with original inner ear geometry
-    bpy.ops.mesh.primitive_cone_add(vertices=32,radius1=.050,radius2=.005,depth=.104,location=(side*.066,-.298,.435))
+    bpy.ops.mesh.primitive_cone_add(vertices=32,radius1=.044,radius2=.003,depth=.107,location=(side*.066,-.298,.435))
     ob=bpy.context.object;ob.rotation_euler[1]=side*.18;ob.scale=(1,.76,1);ob.data.materials.append(fur)
     bpy.ops.object.transform_apply(location=False,rotation=True,scale=True);fur_objects.append(ob)
     ell('InnerEar'+label,(side*.066,-.332,.435),(.027,.008,.040),inner,group='head')
-    ell('Iris'+label,(side*.063,-.390,.368),(.028,.017,.024),eyes,rot=(0,0,side*.35),group='head')
-    ell('Pupil'+label,(side*.066,-.405,.368),(.006,.006,.020),pupil,group='head')
+    ell('Iris'+label,(side*.055,-.386,.368),(.021,.012,.017),eyes,rot=(0,0,side*.35),group='head')
+    ell('Pupil'+label,(side*.056,-.396,.368),(.004,.004,.014),pupil,group='head')
 tail=[(0,.27,.25),(0,.39,.29),(0,.49,.39),(0,.54,.49),(0,.52,.56)]
 for i in range(len(tail)-1):
-    n='tail'+str(i);limb(n,tail[i],tail[i+1],.041-i*.005)
+    n='tail'+str(i)
     bones.append((n,tail[i],tail[i+1],'spine' if i==0 else 'tail'+str(i-1)))
+# Continuous tapered curved tail; avoid the segmented sausage silhouette.
+curve=bpy.data.curves.new('TailCurve','CURVE');curve.dimensions='3D';curve.resolution_u=16
+curve.bevel_depth=.035;curve.bevel_resolution=6;curve.use_fill_caps=True
+spline=curve.splines.new('BEZIER');spline.bezier_points.add(len(tail)-1)
+for i,(point,co) in enumerate(zip(spline.bezier_points,tail)):
+    point.co=co;point.handle_left_type='AUTO';point.handle_right_type='AUTO';point.radius=1.0-i*.13
+ob=bpy.data.objects.new('ContinuousTail',curve);bpy.context.collection.objects.link(ob)
+ob.data.materials.append(fur)
+bpy.ops.object.select_all(action='DESELECT');ob.select_set(True);bpy.context.view_layer.objects.active=ob
+bpy.ops.object.convert(target='MESH');fur_objects.append(bpy.context.object)
 # Merge fur into a continuous smooth skin rather than leaving disconnected spheres.
 bpy.ops.object.select_all(action='DESELECT')
 for ob in fur_objects:ob.select_set(True)

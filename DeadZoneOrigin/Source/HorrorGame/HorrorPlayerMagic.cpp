@@ -11,6 +11,7 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "Animation/AnimSequence.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/Controller.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
 
