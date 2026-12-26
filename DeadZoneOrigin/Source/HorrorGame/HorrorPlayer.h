@@ -207,6 +207,7 @@ protected:
     float MagicCharge=100.f, MagicCooldown=0.f, MagicCastTime=0.f, MagicLevitation=0.f;
     int32 MagicIndex=0;
     UPROPERTY(Transient) TObjectPtr<UAnimSequence> D8PlayerCast;
+    UPROPERTY(Transient) TObjectPtr<UAnimSequence> D15PlayerRun;
 #if WITH_EDITOR
     int32 DebugTownDestination = 0;
 #endif
