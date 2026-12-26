@@ -77,7 +77,7 @@ def run_python_helper(filename):
     namespace = runpy.run_path(str(path), run_name="__dz_tool__")
     if callable(namespace.get("run")) and filename in {
         "D7PrepareCC0Characters.py", "D8GetZombies.py", "D7ImportRealCharactersInUnreal.py",
-        "D8ImportInUnreal.py", "D13ImportSabrinaInUnreal.py", "D14ImportFamiliarInUnreal.py",
+        "D8ImportInUnreal.py", "D13ImportSabrinaInUnreal.py", "D14ImportFamiliarInUnreal.py", "D15ImportWitchInUnreal.py",
         "D6InstallResidentLocomotionInUnreal.py", "SetupD5TownNavigationInUnreal.py"}:
         return namespace['run']()
     return True
@@ -218,6 +218,18 @@ def prepare():
         log(proc.stdout[-1800:]+'\n'+proc.stderr[-800:])
         return proc.returncode==0 and all(f.is_file() and f.stat().st_size>1000 for f in files)
     stage('D14 originalni kocour + animace',familiar)
+    def d15():
+        out=PROJECT/'SourceArt/D15Witch'
+        files=[out/f for f in ('Witch.fbx','Witch_Idle.fbx','Witch_Walk.fbx','Witch_Run.fbx','Witch_Cast.fbx','T_Witch_BaseColor.png','T_Witch_Normal.png','T_Witch_Roughness.png','T_Witch_Metallic.png')]
+        if all(f.is_file() and f.stat().st_size>1000 for f in files):return True
+        downloader=runpy.run_path(str(TOOLS/'D15DownloadWitch.py'))
+        if not downloader['run']():return False
+        blender=blender_exe()
+        if not blender:raise RuntimeError('D15: Blender not found')
+        proc=subprocess.run([blender,'--background','--factory-startup','--python',str(TOOLS/'D15PrepareWitch_Blender.py')],capture_output=True,text=True,timeout=420,errors='replace')
+        log(proc.stdout[-1800:]+'\n'+proc.stderr[-800:])
+        return proc.returncode==0 and all(f.is_file() and f.stat().st_size>1000 for f in files)
+    stage('D15 model a PBR textury',d15)
     data=save_report('windows-prepare')
     log('DALSI KROK: Unreal Editor > Tools > Execute Python Script > Tools/DEAD_ZONE_INSTALOVAT_VSE.py')
     return 0 if not data['failed'] else 2
@@ -235,6 +247,7 @@ def in_unreal():
     stage('D6 blend-space pohyb obyvatel (pokud jsou vstupni soubory)',
           lambda: run_python_helper('D6InstallResidentLocomotionInUnreal.py'))
     stage('D13 hratelna carodejka', lambda: run_python_helper('D13ImportSabrinaInUnreal.py'))
+    stage('D15 detailni licencovana carodejka', lambda: run_python_helper('D15ImportWitchInUnreal.py'))
     stage('D14 magicky kocour', lambda: run_python_helper('D14ImportFamiliarInUnreal.py'))
     for label, script in (
         ('Kontrola D7 lidi','D7CheckCharactersInUnreal.py'),
